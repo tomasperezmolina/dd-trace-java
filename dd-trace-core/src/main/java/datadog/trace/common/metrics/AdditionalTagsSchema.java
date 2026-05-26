@@ -16,8 +16,8 @@ import org.slf4j.LoggerFactory;
  * replaced at runtime, but per-cycle warn-once state lives here too.
  *
  * <p>Parallels {@link PeerTagSchema} for shape -- a sorted, deduped, capped {@code String[]} of
- * names plus per-name {@link TagCardinalityHandler} -- but lives in {@code SpanSnapshot} and
- * {@link AggregateEntry} alongside, not in place of, the peer-tag schema.
+ * names plus per-name {@link TagCardinalityHandler} -- but lives in {@code SpanSnapshot} and {@link
+ * AggregateEntry} alongside, not in place of, the peer-tag schema.
  *
  * <p>Each handler enforces a per-key cardinality cap; this class adds a per-value length cap on
  * top, substituting the handler's {@code "<key>:blocked_by_tracer"} sentinel when either limit is
@@ -146,8 +146,8 @@ final class AdditionalTagsSchema {
   }
 
   /**
-   * Resets every per-key handler's working set, flushes accumulated per-tag block counts to
-   * {@link HealthMetrics}, and clears the per-cycle warn-once tracking.
+   * Resets every per-key handler's working set, flushes accumulated per-tag block counts to {@link
+   * HealthMetrics}, and clears the per-cycle warn-once tracking.
    */
   void resetCardinalityHandlers() {
     for (int i = 0; i < handlers.length; i++) {

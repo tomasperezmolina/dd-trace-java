@@ -66,8 +66,7 @@ class AggregateTableAdditionalTagsTest {
     // one entry rather than fragmenting.
     assertSame(first, second);
     assertEquals(1, table.size());
-    assertEquals(
-        "region:blocked_by_tracer", first.getAdditionalTags()[0].toString());
+    assertEquals("region:blocked_by_tracer", first.getAdditionalTags()[0].toString());
   }
 
   @Test
@@ -85,8 +84,7 @@ class AggregateTableAdditionalTagsTest {
     AggregateEntry fourth = table.findOrInsert(snapshot(schema, "us-west-2"));
 
     assertSame(third, fourth);
-    assertEquals(
-        "region:blocked_by_tracer", third.getAdditionalTags()[0].toString());
+    assertEquals("region:blocked_by_tracer", third.getAdditionalTags()[0].toString());
     // 2 in-budget entries + 1 collapsed blocked-sentinel entry = 3 total
     assertEquals(3, table.size());
   }
@@ -104,8 +102,7 @@ class AggregateTableAdditionalTagsTest {
     // But a brand-new value should go to the blocked sentinel.
     AggregateEntry blocked = table.findOrInsert(snapshot(schema, "eu-west-1"));
     assertNotSame(first, blocked);
-    assertEquals(
-        "region:blocked_by_tracer", blocked.getAdditionalTags()[0].toString());
+    assertEquals("region:blocked_by_tracer", blocked.getAdditionalTags()[0].toString());
   }
 
   // ---------- helpers ----------

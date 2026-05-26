@@ -2,7 +2,6 @@ package datadog.trace.common.metrics;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import datadog.metrics.agent.AgentMeter;
 import datadog.metrics.api.Histograms;
@@ -19,13 +18,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.msgpack.core.MessageUnpacker;
 import org.msgpack.core.MessagePack;
+import org.msgpack.core.MessageUnpacker;
 
 /**
- * Verifies the {@code AdditionalMetricTags} wire field: shape is {@code repeated string} of
- * {@code "key:value"} entries; field is omitted when no slots are populated; null slots within a
- * populated array are skipped.
+ * Verifies the {@code AdditionalMetricTags} wire field: shape is {@code repeated string} of {@code
+ * "key:value"} entries; field is omitted when no slots are populated; null slots within a populated
+ * array are skipped.
  */
 class SerializingMetricWriterAdditionalTagsTest {
 
@@ -44,8 +43,7 @@ class SerializingMetricWriterAdditionalTagsTest {
             new LinkedHashSet<>(Arrays.asList("region", "tenant_id")), 100, HealthMetrics.NO_OP);
     AggregateTable table = newTable(schema);
 
-    AggregateEntry entry =
-        table.findOrInsert(snapshot(schema, "us-east-1", "acme-corp"));
+    AggregateEntry entry = table.findOrInsert(snapshot(schema, "us-east-1", "acme-corp"));
     entry.recordOneDuration(1L);
 
     List<String> additionalTags = parseAdditionalMetricTags(writeBucket(table));
@@ -63,8 +61,7 @@ class SerializingMetricWriterAdditionalTagsTest {
             new LinkedHashSet<>(Arrays.asList("region")), 100, HealthMetrics.NO_OP);
     AggregateTable table = newTable(schema);
 
-    AggregateEntry entry =
-        table.findOrInsert(snapshot(schema, new String[] {null}));
+    AggregateEntry entry = table.findOrInsert(snapshot(schema, new String[] {null}));
     entry.recordOneDuration(1L);
 
     assertFalse(
@@ -82,7 +79,12 @@ class SerializingMetricWriterAdditionalTagsTest {
     // Set only tenant_id; leave region null.
     AggregateEntry entry =
         table.findOrInsert(
-            snapshot(schema, new String[] {/*region*/ null, /*tenant_id*/ "acme-corp"}));
+            snapshot(
+                schema,
+                new String[] {
+                  /*region*/
+                  null, /*tenant_id*/ "acme-corp"
+                }));
     entry.recordOneDuration(1L);
 
     List<String> additionalTags = parseAdditionalMetricTags(writeBucket(table));

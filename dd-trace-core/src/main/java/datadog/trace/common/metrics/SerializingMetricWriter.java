@@ -40,8 +40,7 @@ public final class SerializingMetricWriter implements MetricWriter {
   private static final byte[] IS_TRACE_ROOT = "IsTraceRoot".getBytes(ISO_8859_1);
   private static final byte[] SPAN_KIND = "SpanKind".getBytes(ISO_8859_1);
   private static final byte[] PEER_TAGS = "PeerTags".getBytes(ISO_8859_1);
-  private static final byte[] ADDITIONAL_METRIC_TAGS =
-      "AdditionalMetricTags".getBytes(ISO_8859_1);
+  private static final byte[] ADDITIONAL_METRIC_TAGS = "AdditionalMetricTags".getBytes(ISO_8859_1);
   private static final byte[] HTTP_METHOD = "HTTPMethod".getBytes(ISO_8859_1);
   private static final byte[] HTTP_ENDPOINT = "HTTPEndpoint".getBytes(ISO_8859_1);
   private static final byte[] GRPC_STATUS_CODE = "GRPCStatusCode".getBytes(ISO_8859_1);
@@ -144,7 +143,8 @@ public final class SerializingMetricWriter implements MetricWriter {
 
   @Override
   public void add(AggregateEntry entry) {
-    // Calculate dynamic map size based on optional fields. AggregateEntry uses UTF8BytesString.EMPTY
+    // Calculate dynamic map size based on optional fields. AggregateEntry uses
+    // UTF8BytesString.EMPTY
     // as the "absent" sentinel for the optional UTF8 fields (see AggregateEntry); identity
     // comparison against the singleton.
     final boolean hasHttpMethod = entry.getHttpMethod() != EMPTY;

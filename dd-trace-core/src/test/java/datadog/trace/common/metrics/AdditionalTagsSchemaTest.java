@@ -43,8 +43,7 @@ class AdditionalTagsSchemaTest {
     for (int i = 0; i < 12; i++) {
       configured.add(String.format("tag%02d", i));
     }
-    AdditionalTagsSchema schema =
-        AdditionalTagsSchema.from(configured, LIMIT, HealthMetrics.NO_OP);
+    AdditionalTagsSchema schema = AdditionalTagsSchema.from(configured, LIMIT, HealthMetrics.NO_OP);
     assertEquals(AdditionalTagsSchema.MAX_ADDITIONAL_TAG_KEYS, schema.size());
     for (int i = 0; i < AdditionalTagsSchema.MAX_ADDITIONAL_TAG_KEYS; i++) {
       assertEquals(String.format("tag%02d", i), schema.name(i));
@@ -56,7 +55,8 @@ class AdditionalTagsSchemaTest {
     AdditionalTagsSchema schema =
         AdditionalTagsSchema.from(
             new LinkedHashSet<>(Arrays.asList("region")), LIMIT, HealthMetrics.NO_OP);
-    StringBuilder over = new StringBuilder(AdditionalTagsSchema.MAX_ADDITIONAL_TAG_VALUE_LENGTH + 1);
+    StringBuilder over =
+        new StringBuilder(AdditionalTagsSchema.MAX_ADDITIONAL_TAG_VALUE_LENGTH + 1);
     for (int i = 0; i <= AdditionalTagsSchema.MAX_ADDITIONAL_TAG_VALUE_LENGTH; i++) {
       over.append('x');
     }
