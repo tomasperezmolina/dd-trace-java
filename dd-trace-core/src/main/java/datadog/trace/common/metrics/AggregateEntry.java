@@ -161,8 +161,9 @@ final class AggregateEntry extends Hashtable.Entry {
 
   /**
    * Lazily allocated on the first recorded error. Most entries never see an error and keep this
-   * field {@code null} forever. Once allocated, {@link #clear()} just clears it (does not null)
-   * since an entry that errored once tends to error again.
+   * null for life; {@link SerializingMetricWriter} writes a cached empty-histogram form when null
+   * to keep the wire payload identical. Once allocated, it survives {@link #clear()} (cleared, not
+   * nulled) since an entry that errored once tends to error again.
    */
   @Nullable private Histogram errorLatencies;
 
@@ -257,9 +258,9 @@ final class AggregateEntry extends Hashtable.Entry {
   }
 
   /**
-   * Returns the error histogram if any error was recorded; {@code null} means "no errors this
-   * cycle" and the only caller ({@link SerializingMetricWriter}) serializes an empty histogram in
-   * that case.
+   * Returns the entry's error-latency histogram, or {@code null} if no error has been recorded.
+   * Callers serializing this should treat {@code null} as "emit a cached empty histogram"; see
+   * {@link SerializingMetricWriter}.
    */
   @Nullable
   Histogram getErrorLatencies() {
@@ -279,6 +280,7 @@ final class AggregateEntry extends Hashtable.Entry {
     this.topLevelCount = 0;
     this.duration = 0;
     this.okLatencies.clear();
+    // errorLatencies stays null on entries that never errored. Only clear if it was allocated.
     if (this.errorLatencies != null) {
       this.errorLatencies.clear();
     }
