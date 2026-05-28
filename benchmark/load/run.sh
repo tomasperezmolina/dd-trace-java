@@ -57,7 +57,7 @@ for app in *; do
 
     echo "Waiting for serves to start..."
     if [ "${app}" == "petclinic" ]; then
-      for port in $(seq 8080 8085); do
+      for port in $(seq 8080 8086); do
         healthcheck http://localhost:$port
       done
     elif [ "${app}" == "insecure-bank" ]; then

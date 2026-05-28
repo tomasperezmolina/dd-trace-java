@@ -24,6 +24,12 @@
         "JAVA_OPTS": "-Ddd.appsec.enabled=true"
       }
     },
+    "sca": {
+      "env": {
+        "VARIANT": "sca",
+        "JAVA_OPTS": "-Ddd.appsec.enabled=true -Ddd.appsec.sca.enabled=true"
+      }
+    },
     "iast": {
       "env": {
         "VARIANT": "iast",
