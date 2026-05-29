@@ -19,6 +19,9 @@ const variants = {
   },
   "code_origins": {
     "APP_URL": 'http://localhost:8085',
+  },
+  "sca": {
+    "APP_URL": 'http://localhost:8086',
   }
 }
 
