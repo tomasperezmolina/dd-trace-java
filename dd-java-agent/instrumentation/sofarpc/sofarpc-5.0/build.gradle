@@ -13,6 +13,11 @@ addTestSuiteForDir('latestDepTest', 'test')
 
 configurations.testRuntimeClasspath {
   resolutionStrategy.force "com.google.guava:guava:32.1.3-jre"
+  // sofa-rpc-all ships netty-all:4.1.44 (fat jar); grpc-netty pulls individual
+  // netty-*:4.1.79 modules. Gradle 9.6 changed classpath ordering so the 4.1.44
+  // fat jar wins, causing NoSuchMethodError in AbstractReferenceCountedByteBuf.
+  // Force netty-all to 4.1.79 to align with the individual modules from gRPC.
+  resolutionStrategy.force "io.netty:netty-all:4.1.79.Final"
 }
 
 dependencies {
